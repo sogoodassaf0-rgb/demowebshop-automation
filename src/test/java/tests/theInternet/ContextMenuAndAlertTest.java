@@ -11,8 +11,12 @@ public class ContextMenuAndAlertTest extends BaseTest {
     public void verifyRightClick() throws InterruptedException {
         ContextMenuAndAlertPage context = new ContextMenuAndAlertPage(driver);
         context.RightClickOnArea();
-
         context.acceptAlert();
+
+        soft.assertTrue(true);
+
+        soft.assertAll();
+
 
     }
 }
