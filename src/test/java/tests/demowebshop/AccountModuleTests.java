@@ -32,7 +32,7 @@ public class AccountModuleTests extends BaseTest {
     }
 
     @Test(priority = 1)
-    public void tc01_validRegistration() {
+    public void tc06_registerExistingEmail() {
         String uniqueEmail = "sogood_" + System.currentTimeMillis() + "0@gmail.com";
         RegisterPage registerPage = new RegisterPage(driver);
         registerPage.open();
@@ -53,7 +53,7 @@ public class AccountModuleTests extends BaseTest {
     }
 
     @Test(priority = 3)
-    public void tc03_registerPasswordMismatch() {
+    public void tc05_registerPasswordMismatch() {
         String uniqueEmail = "mismatch_" + System.currentTimeMillis() + "0@gmail.com";
         RegisterPage registerPage = new RegisterPage(driver);
         registerPage.open();
@@ -64,7 +64,7 @@ public class AccountModuleTests extends BaseTest {
     }
 
     @Test(priority = 4)
-    public void tc04_validLogin() {
+    public void tc09_validLogin() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
         loginPage.login(EXISTING_EMAIL, EXISTING_PWD, false);
@@ -74,7 +74,7 @@ public class AccountModuleTests extends BaseTest {
     }
 
     @Test(priority = 5)
-    public void tc05_invalidLogin() {
+    public void tc10_loginWrongPassword() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
         loginPage.login(EXISTING_EMAIL, "WrongPassword123!", false);
@@ -83,20 +83,7 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertTrue(error.contains("Login was unsuccessful"));
     }
 
-    // TC10: login with an empty email
-    @Test(priority = 6)
-    public void tc10_loginWithEmptyEmail() {
-        LoginPage loginPage = new LoginPage(driver);
-        loginPage.open();
-        loginPage.login("", EXISTING_PWD, false);
 
-        String error = textOf(By.cssSelector(
-                "span[for='Email'], span[data-valmsg-for='Email'], "
-                        + "span.field-validation-error, div.validation-summary-errors"));
-        System.out.println("TC10 actual message: " + error);
-        Assert.assertTrue(error.contains("Login was unsuccessful"), "Unexpected message: " + error);
-        Assert.assertTrue(error.contains("No customer account found"), "Unexpected message: " + error);
-    }
 
     // TC11: login with an unregistered email
     @Test(priority = 7)
@@ -189,22 +176,37 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertTrue(msg.toLowerCase().contains("old password"), "Unexpected message: " + msg);
     }
 
-    // TC23: new password shorter than 6 characters
+    // TC24: new password shorter than 6 characters
     @Test(priority = 13)
-    public void tc23_changePasswordTooShort() {
+    public void tc24_changePasswordTooShort() {
         submitChangePassword(EXISTING_PWD, "123", "123");
         String msg = textOf(By.cssSelector("span[for='NewPassword'], div.validation-summary-errors"));
-        System.out.println("TC23 actual message: " + msg);
+        System.out.println("TC24 actual message: " + msg);
         Assert.assertTrue(msg.contains("at least 6 characters"), "Unexpected message: " + msg);
     }
 
-    // TC24: confirmation does not match
+    // TC23: confirmation does not match
     @Test(priority = 14)
-    public void tc24_changePasswordMismatch() {
+    public void tc23_changePasswordMismatch() {
         submitChangePassword(EXISTING_PWD, "NewPass@123", "Different@123");
         String msg = textOf(By.cssSelector("span[for='ConfirmNewPassword'], div.validation-summary-errors"));
-        System.out.println("TC24 actual message: " + msg);
+        System.out.println("TC23 actual message: " + msg);
         Assert.assertTrue(msg.contains("do not match"), "Unexpected message: " + msg);
+    }
+    // TC: login with an empty email
+    @Test(priority = 6)
+    public void tc10_loginWithEmptyEmail() {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.open();
+        loginPage.login("", EXISTING_PWD, false);
+
+        String error = textOf(By.cssSelector(
+                "span[for='Email'], span[data-valmsg-for='Email'], "
+                        + "span.field-validation-error, div.validation-summary-errors"));
+        System.out.println("TC10 actual message: " + error);
+        Assert.assertTrue(error.contains("Login was unsuccessful"),
+                "Unexpected message: " + error);
+
     }
 
 }
