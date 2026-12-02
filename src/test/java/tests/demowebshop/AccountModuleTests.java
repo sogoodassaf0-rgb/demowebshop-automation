@@ -184,7 +184,6 @@ public class AccountModuleTests extends BaseTest {
         System.out.println("TC24 actual message: " + msg);
         Assert.assertTrue(msg.contains("at least 6 characters"), "Unexpected message: " + msg);
     }
-
     // TC23: confirmation does not match
     @Test(priority = 14)
     public void tc23_changePasswordMismatch() {
