@@ -1,7 +1,7 @@
 package tests.theInternet;
 
 import org.testng.annotations.Test;
-import pages.BasePage;
+import org.testng.asserts.SoftAssert;
 import pages.theInternet.ContextMenuAndAlertPage;
 import tests.BaseTest;
 
@@ -13,10 +13,9 @@ public class ContextMenuAndAlertTest extends BaseTest {
         context.RightClickOnArea();
         context.acceptAlert();
 
+        SoftAssert soft = new SoftAssert();
         soft.assertTrue(true);
 
         soft.assertAll();
-
-
     }
 }

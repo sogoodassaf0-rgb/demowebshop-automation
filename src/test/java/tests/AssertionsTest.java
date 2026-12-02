@@ -17,8 +17,7 @@ public class AssertionsTest extends BaseTest{
 
 
         System.out.println("Test1");
-
-        // Soft-Assertion
+        SoftAssert soft = new SoftAssert();
         soft.assertTrue(false);
 
         System.out.println("Test2");
