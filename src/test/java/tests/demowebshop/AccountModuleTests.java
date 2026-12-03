@@ -289,4 +289,57 @@ public class AccountModuleTests extends BaseTest {
         System.out.println("TC08 actual message: " + error);
         Assert.assertEquals(error, "Last name is required.");
     }
+    // TC12: both email and password empty (known bug: SRS expects "Please enter your email")
+    @Test(priority = 26)
+    public void tc12_loginBothFieldsEmpty() {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.open();
+        loginPage.login("", "", false);
+
+        String error = textOf(By.cssSelector(
+                "span[for='Email'], span[data-valmsg-for='Email'], "
+                        + "span.field-validation-error, div.validation-summary-errors"));
+        System.out.println("TC12 actual message: " + error);
+        Assert.assertTrue(error.contains("Please enter your email"),
+                "SRS expects 'Please enter your email' but site shows: " + error);
+    }
+
+    // TC13: invalid email format
+    @Test(priority = 27)
+    public void tc13_loginInvalidEmailFormat() {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.open();
+        loginPage.login("abc.com", EXISTING_PWD, false);
+
+        String error = textOf(By.cssSelector(
+                "span[for='Email'], span[data-valmsg-for='Email'], "
+                        + "span.field-validation-error, div.validation-summary-errors"));
+        System.out.println("TC13 actual message: " + error);
+        Assert.assertTrue(error.contains("valid email"), "Unexpected message: " + error);
+    }
+
+    // TC18: forgot password with empty email
+    @Test(priority = 28)
+    public void tc18_forgotPasswordEmptyEmail() {
+        driver.get(BASE_URL + "/passwordrecovery");
+        driver.findElement(By.id("Email")).clear();
+        driver.findElement(By.cssSelector("input.password-recovery-button")).click();
+
+        String error = textOf(By.cssSelector("span[for='Email'], span.field-validation-error"));
+        System.out.println("TC18 actual message: " + error);
+        Assert.assertTrue(error.contains("Enter your email"), "Unexpected message: " + error);
+    }
+
+    // TC19: forgot password with invalid email format
+    @Test(priority = 29)
+    public void tc19_forgotPasswordInvalidEmail() {
+        driver.get(BASE_URL + "/passwordrecovery");
+        driver.findElement(By.id("Email")).sendKeys("abc.com");
+        driver.findElement(By.cssSelector("input.password-recovery-button")).click();
+
+        String error = textOf(By.cssSelector("span[for='Email'], span.field-validation-error"));
+        System.out.println("TC19 actual message: " + error);
+        Assert.assertTrue(error.contains("Wrong email"), "Unexpected message: " + error);
+    }
 }
+
