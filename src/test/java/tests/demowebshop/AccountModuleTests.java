@@ -207,5 +207,86 @@ public class AccountModuleTests extends BaseTest {
                 "Unexpected message: " + error);
 
     }
+    // TC01: open the registration page
+    @Test(priority = 20)
+    public void tc01_openRegistrationPage() {
+        RegisterPage registerPage = new RegisterPage(driver);
+        registerPage.open();
 
+        Assert.assertTrue(driver.getCurrentUrl().contains("/register"));
+        Assert.assertEquals(textOf(By.cssSelector("div.page-title h1")), "Register");
+    }
+
+    // TC02: all mandatory fields empty
+    @Test(priority = 21)
+    public void tc02_registerAllFieldsEmpty() {
+        RegisterPage registerPage = new RegisterPage(driver);
+        registerPage.open();
+        registerPage.register("M", "", "", "", "", "");
+
+        String first = textOf(By.cssSelector("span[for='FirstName']"));
+        String last = textOf(By.cssSelector("span[for='LastName']"));
+        String email = textOf(By.cssSelector("span[for='Email']"));
+        String pwd = textOf(By.cssSelector("span[for='Password']"));
+        String confirm = textOf(By.cssSelector("span[for='ConfirmPassword']"));
+        System.out.println("TC02 actual messages: " + first + " | " + last + " | " + email
+                + " | " + pwd + " | " + confirm);
+
+        Assert.assertEquals(first, "First name is required.");
+        Assert.assertEquals(last, "Last name is required.");
+        Assert.assertFalse(email.isEmpty(), "Email error is missing");
+        Assert.assertFalse(pwd.isEmpty(), "Password error is missing");
+        Assert.assertFalse(confirm.isEmpty(), "Confirm password error is missing");
+    }
+
+    // TC03: invalid email format
+    @Test(priority = 22)
+    public void tc03_registerInvalidEmail() {
+        RegisterPage registerPage = new RegisterPage(driver);
+        registerPage.open();
+        registerPage.register("M", "Ahmed", "Ali", "abc.com", EXISTING_PWD, EXISTING_PWD);
+
+        String error = textOf(By.cssSelector("span[for='Email']"));
+        System.out.println("TC03 actual message: " + error);
+        Assert.assertEquals(error, "Wrong email");
+    }
+
+    // TC04: password shorter than 6 characters
+    @Test(priority = 23)
+    public void tc04_registerShortPassword() {
+        String uniqueEmail = "short_" + System.currentTimeMillis() + "@gmail.com";
+        RegisterPage registerPage = new RegisterPage(driver);
+        registerPage.open();
+        registerPage.register("M", "Ahmed", "Ali", uniqueEmail, "123", "123");
+
+        String error = textOf(By.cssSelector("span[for='Password']"));
+        System.out.println("TC04 actual message: " + error);
+        Assert.assertTrue(error.contains("at least 6 characters"), "Unexpected message: " + error);
+    }
+
+    // TC07: first name empty
+    @Test(priority = 24)
+    public void tc07_registerFirstNameEmpty() {
+        String uniqueEmail = "nofirst_" + System.currentTimeMillis() + "@gmail.com";
+        RegisterPage registerPage = new RegisterPage(driver);
+        registerPage.open();
+        registerPage.register("M", "", "Ali", uniqueEmail, EXISTING_PWD, EXISTING_PWD);
+
+        String error = textOf(By.cssSelector("span[for='FirstName']"));
+        System.out.println("TC07 actual message: " + error);
+        Assert.assertEquals(error, "First name is required.");
+    }
+
+    // TC08: last name empty
+    @Test(priority = 25)
+    public void tc08_registerLastNameEmpty() {
+        String uniqueEmail = "nolast_" + System.currentTimeMillis() + "@gmail.com";
+        RegisterPage registerPage = new RegisterPage(driver);
+        registerPage.open();
+        registerPage.register("M", "Ahmed", "", uniqueEmail, EXISTING_PWD, EXISTING_PWD);
+
+        String error = textOf(By.cssSelector("span[for='LastName']"));
+        System.out.println("TC08 actual message: " + error);
+        Assert.assertEquals(error, "Last name is required.");
+    }
 }
