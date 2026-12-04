@@ -47,45 +47,11 @@ public class AccountModuleTests extends BaseTest {
         driver.findElement(By.cssSelector("input.change-password-button")).click();
     }
 
-    // ---------------- Registration ----------------
+    // ================= REQ-FUN-01: Registration (SCRUM-11) =================
 
-    // TC25: successful registration (extra test, not in Jira)
-    @Test(priority = 1)
-    public void tc25_validRegistration() {
-        String uniqueEmail = "sogood_" + System.currentTimeMillis() + "0@gmail.com";
-        RegisterPage registerPage = new RegisterPage(driver);
-        registerPage.open();
-        registerPage.register("M", "Ahmed", "Ali", uniqueEmail, EXISTING_PWD, EXISTING_PWD);
-
-        String message = textOf(By.cssSelector("div.result"));
-        Assert.assertEquals(message, "Your registration completed");
-    }
-
-    // TC06: registration with an already registered email
-    @Test(priority = 2)
-    public void tc06_registerExistingEmail() {
-        RegisterPage registerPage = new RegisterPage(driver);
-        registerPage.open();
-        registerPage.register("M", "Ahmed", "Ali", EXISTING_EMAIL, EXISTING_PWD, EXISTING_PWD);
-
-        String error = textOf(By.cssSelector("div.validation-summary-errors li"));
-        Assert.assertEquals(error, "The specified email already exists");
-    }
-
-    // TC05: password and confirm password do not match
-    @Test(priority = 3)
-    public void tc05_registerPasswordMismatch() {
-        String uniqueEmail = "mismatch_" + System.currentTimeMillis() + "0@gmail.com";
-        RegisterPage registerPage = new RegisterPage(driver);
-        registerPage.open();
-        registerPage.register("F", "Sara", "Hassan", uniqueEmail, "654321", "Pass@9999");
-
-        String error = textOf(By.cssSelector("span[for='ConfirmPassword']"));
-        Assert.assertEquals(error, "The password and confirmation password do not match.");
-    }
-
-    // TC01: open the registration page
-    @Test(priority = 20)
+    // TC01 = SCRUM-221
+    @Test(priority = 20, groups = {"REQ-FUN-01", "SCRUM-221"},
+            description = "TC01 (SCRUM-221) Verify opening the Registration page")
     public void tc01_openRegistrationPage() {
         RegisterPage registerPage = new RegisterPage(driver);
         registerPage.open();
@@ -94,8 +60,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertEquals(textOf(By.cssSelector("div.page-title h1")), "Register");
     }
 
-    // TC02: all mandatory fields empty
-    @Test(priority = 21)
+    // TC02 = SCRUM-222
+    @Test(priority = 21, groups = {"REQ-FUN-01", "SCRUM-222"},
+            description = "TC02 (SCRUM-222) Verify registration fails when all mandatory fields are empty")
     public void tc02_registerAllFieldsEmpty() {
         RegisterPage registerPage = new RegisterPage(driver);
         registerPage.open();
@@ -116,8 +83,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertFalse(confirm.isEmpty(), "Confirm password error is missing");
     }
 
-    // TC03: invalid email format
-    @Test(priority = 22)
+    // TC03 = SCRUM-223
+    @Test(priority = 22, groups = {"REQ-FUN-01", "SCRUM-223"},
+            description = "TC03 (SCRUM-223) Verify registration fails with an invalid email format")
     public void tc03_registerInvalidEmail() {
         RegisterPage registerPage = new RegisterPage(driver);
         registerPage.open();
@@ -128,8 +96,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertEquals(error, "Wrong email");
     }
 
-    // TC04: password shorter than 6 characters
-    @Test(priority = 23)
+    // TC04 = SCRUM-224
+    @Test(priority = 23, groups = {"REQ-FUN-01", "SCRUM-224"},
+            description = "TC04 (SCRUM-224) Verify registration fails when password is less than 6 characters")
     public void tc04_registerShortPassword() {
         String uniqueEmail = "short_" + System.currentTimeMillis() + "@gmail.com";
         RegisterPage registerPage = new RegisterPage(driver);
@@ -141,8 +110,34 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertTrue(error.contains("at least 6 characters"), "Unexpected message: " + error);
     }
 
-    // TC07: first name empty
-    @Test(priority = 24)
+    // TC05 = SCRUM-225
+    @Test(priority = 3, groups = {"REQ-FUN-01", "SCRUM-225"},
+            description = "TC05 (SCRUM-225) Verify registration fails when Password and Confirm password do not match")
+    public void tc05_registerPasswordMismatch() {
+        String uniqueEmail = "mismatch_" + System.currentTimeMillis() + "0@gmail.com";
+        RegisterPage registerPage = new RegisterPage(driver);
+        registerPage.open();
+        registerPage.register("F", "Sara", "Hassan", uniqueEmail, "654321", "Pass@9999");
+
+        String error = textOf(By.cssSelector("span[for='ConfirmPassword']"));
+        Assert.assertEquals(error, "The password and confirmation password do not match.");
+    }
+
+    // TC06 = SCRUM-226
+    @Test(priority = 2, groups = {"REQ-FUN-01", "SCRUM-226"},
+            description = "TC06 (SCRUM-226) Verify registration fails when using an already registered email address")
+    public void tc06_registerExistingEmail() {
+        RegisterPage registerPage = new RegisterPage(driver);
+        registerPage.open();
+        registerPage.register("M", "Ahmed", "Ali", EXISTING_EMAIL, EXISTING_PWD, EXISTING_PWD);
+
+        String error = textOf(By.cssSelector("div.validation-summary-errors li"));
+        Assert.assertEquals(error, "The specified email already exists");
+    }
+
+    // TC07 = SCRUM-227
+    @Test(priority = 24, groups = {"REQ-FUN-01", "SCRUM-227"},
+            description = "TC07 (SCRUM-227) Verify registration fails when First name is left empty")
     public void tc07_registerFirstNameEmpty() {
         String uniqueEmail = "nofirst_" + System.currentTimeMillis() + "@gmail.com";
         RegisterPage registerPage = new RegisterPage(driver);
@@ -154,8 +149,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertEquals(error, "First name is required.");
     }
 
-    // TC08: last name empty
-    @Test(priority = 25)
+    // TC08 = SCRUM-228
+    @Test(priority = 25, groups = {"REQ-FUN-01", "SCRUM-228"},
+            description = "TC08 (SCRUM-228) Verify registration fails when Last name is left empty")
     public void tc08_registerLastNameEmpty() {
         String uniqueEmail = "nolast_" + System.currentTimeMillis() + "@gmail.com";
         RegisterPage registerPage = new RegisterPage(driver);
@@ -167,10 +163,24 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertEquals(error, "Last name is required.");
     }
 
-    // ---------------- Login / Logout ----------------
+    // Extra test, no Jira test case: successful registration
+    @Test(priority = 1, groups = {"REQ-FUN-01"},
+            description = "EXTRA (no Jira ID) Successful registration with valid data (REQ-FUN-01)")
+    public void tc25_validRegistration() {
+        String uniqueEmail = "sogood_" + System.currentTimeMillis() + "0@gmail.com";
+        RegisterPage registerPage = new RegisterPage(driver);
+        registerPage.open();
+        registerPage.register("M", "Ahmed", "Ali", uniqueEmail, EXISTING_PWD, EXISTING_PWD);
 
-    // TC09: valid login
-    @Test(priority = 4)
+        String message = textOf(By.cssSelector("div.result"));
+        Assert.assertEquals(message, "Your registration completed");
+    }
+
+    // ================= REQ-FUN-02: Login, Logout, Forgot password (SCRUM-12) =================
+
+    // TC09 = SCRUM-229
+    @Test(priority = 4, groups = {"REQ-FUN-02", "SCRUM-229"},
+            description = "TC09 (SCRUM-229) Verify successful login with valid registered credentials")
     public void tc09_validLogin() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
@@ -180,8 +190,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertEquals(accountEmail, EXISTING_EMAIL);
     }
 
-    // TC10: valid email with an incorrect password
-    @Test(priority = 5)
+    // TC10 = SCRUM-230
+    @Test(priority = 5, groups = {"REQ-FUN-02", "SCRUM-230"},
+            description = "TC10 (SCRUM-230) Verify login fails when using a valid email with an incorrect password")
     public void tc10_loginWrongPassword() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
@@ -191,8 +202,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertTrue(error.contains("Login was unsuccessful"));
     }
 
-    // Extra test (no Jira number): login with an empty email
-    @Test(priority = 6)
+    // Extra test, no Jira test case: login with an empty email
+    @Test(priority = 6, groups = {"REQ-FUN-02"},
+            description = "EXTRA (no Jira ID) Login with an empty email (REQ-FUN-02)")
     public void tc10_loginWithEmptyEmail() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
@@ -206,8 +218,9 @@ public class AccountModuleTests extends BaseTest {
                 "Unexpected message: " + error);
     }
 
-    // TC11: login with an unregistered email
-    @Test(priority = 7)
+    // TC11 = SCRUM-231
+    @Test(priority = 7, groups = {"REQ-FUN-02", "SCRUM-231"},
+            description = "TC11 (SCRUM-231) Verify login fails when using an unregistered email address")
     public void tc11_loginWithUnregisteredEmail() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
@@ -218,8 +231,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertTrue(error.contains("No customer account found"));
     }
 
-    // TC12: both email and password empty (known bug: SRS expects "Please enter your email")
-    @Test(priority = 26)
+    // TC12 = SCRUM-232 (known bug: SRS expects "Please enter your email")
+    @Test(priority = 26, groups = {"REQ-FUN-02", "SCRUM-232"},
+            description = "TC12 (SCRUM-232) Verify login fails when Email and Password fields are left empty (KNOWN BUG)")
     public void tc12_loginBothFieldsEmpty() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
@@ -233,8 +247,9 @@ public class AccountModuleTests extends BaseTest {
                 "SRS expects 'Please enter your email' but site shows: " + error);
     }
 
-    // TC13: invalid email format
-    @Test(priority = 27)
+    // TC13 = SCRUM-233
+    @Test(priority = 27, groups = {"REQ-FUN-02", "SCRUM-233"},
+            description = "TC13 (SCRUM-233) Verify login fails when an invalid email format is entered")
     public void tc13_loginInvalidEmailFormat() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
@@ -247,8 +262,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertTrue(error.contains("valid email"), "Unexpected message: " + error);
     }
 
-    // TC14: login with "Remember me" ticked
-    @Test(priority = 8)
+    // TC14 = SCRUM-234
+    @Test(priority = 8, groups = {"REQ-FUN-02", "SCRUM-234"},
+            description = "TC14 (SCRUM-234) Verify Remember me checkbox (automated: login with the box ticked)")
     public void tc14_loginWithRememberMe() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
@@ -258,8 +274,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertEquals(accountEmail, EXISTING_EMAIL);
     }
 
-    // TC15: logout
-    @Test(priority = 9)
+    // TC15 = SCRUM-236
+    @Test(priority = 9, groups = {"REQ-FUN-02", "SCRUM-236"},
+            description = "TC15 (SCRUM-236) Verify successful user logout terminates active session")
     public void tc15_logout() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
@@ -275,10 +292,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertTrue(driver.findElements(By.cssSelector("a.ico-logout")).isEmpty());
     }
 
-    // ---------------- Forgot password ----------------
-
-    // TC16: forgot password with a registered email
-    @Test(priority = 10)
+    // TC16 = SCRUM-237
+    @Test(priority = 10, groups = {"REQ-FUN-02", "SCRUM-237"},
+            description = "TC16 (SCRUM-237) Verify password recovery request succeeds with a registered email address")
     public void tc16_forgotPasswordValidEmail() {
         driver.get(BASE_URL + "/passwordrecovery");
         new WebDriverWait(driver, Duration.ofSeconds(10))
@@ -291,8 +307,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertTrue(msg.contains("Email with instructions has been sent"), "Unexpected message: " + msg);
     }
 
-    // TC17: forgot password with an unregistered email
-    @Test(priority = 11)
+    // TC17 = SCRUM-238
+    @Test(priority = 11, groups = {"REQ-FUN-02", "SCRUM-238"},
+            description = "TC17 (SCRUM-238) Verify password recovery fails when using an unregistered email address")
     public void tc17_forgotPasswordUnknownEmail() {
         driver.get(BASE_URL + "/passwordrecovery");
         new WebDriverWait(driver, Duration.ofSeconds(10))
@@ -305,8 +322,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertTrue(msg.contains("Email not found"), "Unexpected message: " + msg);
     }
 
-    // TC18: forgot password with empty email
-    @Test(priority = 28)
+    // TC18 = SCRUM-239
+    @Test(priority = 28, groups = {"REQ-FUN-02", "SCRUM-239"},
+            description = "TC18 (SCRUM-239) Verify password recovery fails when email field is left empty")
     public void tc18_forgotPasswordEmptyEmail() {
         driver.get(BASE_URL + "/passwordrecovery");
         driver.findElement(By.id("Email")).clear();
@@ -317,8 +335,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertTrue(error.contains("Enter your email"), "Unexpected message: " + error);
     }
 
-    // TC19: forgot password with invalid email format
-    @Test(priority = 29)
+    // TC19 = SCRUM-240
+    @Test(priority = 29, groups = {"REQ-FUN-02", "SCRUM-240"},
+            description = "TC19 (SCRUM-240) Verify password recovery fails when an invalid email format is entered")
     public void tc19_forgotPasswordInvalidEmail() {
         driver.get(BASE_URL + "/passwordrecovery");
         driver.findElement(By.id("Email")).sendKeys("abc.com");
@@ -329,10 +348,11 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertTrue(error.contains("Wrong email"), "Unexpected message: " + error);
     }
 
-    // ---------------- My Account ----------------
+    // ================= REQ-FUN-03: My Account (SCRUM-13) =================
 
-    // TC20: logged-in user can view and update customer profile details
-    @Test(priority = 30)
+    // TC20 = SCRUM-245
+    @Test(priority = 30, groups = {"REQ-FUN-03", "SCRUM-245"},
+            description = "TC20 (SCRUM-245) Verify logged-in user can view and update customer profile details")
     public void tc20_updateCustomerInfo() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
@@ -351,8 +371,10 @@ public class AccountModuleTests extends BaseTest {
         System.out.println("TC20 saved last name: " + saved);
         Assert.assertEquals(saved, newLastName);
     }
-    // TC21: logged-in user changes password with valid current and new passwords
-    @Test(priority = 31)
+
+    // TC21 = SCRUM-246 (runs last: it changes the password and then puts the old one back)
+    @Test(priority = 31, groups = {"REQ-FUN-03", "SCRUM-246"},
+            description = "TC21 (SCRUM-246) Verify logged-in user can successfully change password with valid current and new passwords")
     public void tc21_changePasswordSuccess() {
         String newPwd = "NewPass@456";
         LoginPage loginPage = new LoginPage(driver);
@@ -368,17 +390,19 @@ public class AccountModuleTests extends BaseTest {
             System.out.println("TC21 actual message: " + message);
             Assert.assertTrue(message.toLowerCase().contains("changed"), "Unexpected message: " + message);
         } finally {
-            // always put the original password back so the other tests keep working
+            // always try to put the original password back, and wait until the site confirms it
             try {
                 accountPage.changePassword(newPwd, EXISTING_PWD, EXISTING_PWD);
+                textOf(By.cssSelector("div.result, div.bar-notification.success p.content"));
             } catch (Exception ignored) {
-                // if the first change failed, there is nothing to restore
+                // if the first change did not happen, there is nothing to restore
             }
         }
     }
 
-    // TC22: wrong old password
-    @Test(priority = 12)
+    // TC22 = SCRUM-247
+    @Test(priority = 12, groups = {"REQ-FUN-03", "SCRUM-247"},
+            description = "TC22 (SCRUM-247) Verify password change fails when Old password is incorrect")
     public void tc22_changePasswordWrongOld() {
         submitChangePassword("WrongOld123", "NewPass@123", "NewPass@123");
         String msg = textOf(By.cssSelector("div.validation-summary-errors"));
@@ -386,8 +410,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertTrue(msg.toLowerCase().contains("old password"), "Unexpected message: " + msg);
     }
 
-    // TC23: confirmation does not match
-    @Test(priority = 14)
+    // TC23 = SCRUM-248
+    @Test(priority = 14, groups = {"REQ-FUN-03", "SCRUM-248"},
+            description = "TC23 (SCRUM-248) Verify password change fails when New password and Confirm password do not match")
     public void tc23_changePasswordMismatch() {
         submitChangePassword(EXISTING_PWD, "NewPass@123", "Different@123");
         String msg = textOf(By.cssSelector("span[for='ConfirmNewPassword'], div.validation-summary-errors"));
@@ -395,8 +420,9 @@ public class AccountModuleTests extends BaseTest {
         Assert.assertTrue(msg.contains("do not match"), "Unexpected message: " + msg);
     }
 
-    // TC24: new password shorter than 6 characters
-    @Test(priority = 13)
+    // TC24 = SCRUM-249
+    @Test(priority = 13, groups = {"REQ-FUN-03", "SCRUM-249"},
+            description = "TC24 (SCRUM-249) Verify password change fails when New password is shorter than 6 characters")
     public void tc24_changePasswordTooShort() {
         submitChangePassword(EXISTING_PWD, "123", "123");
         String msg = textOf(By.cssSelector("span[for='NewPassword'], div.validation-summary-errors"));
